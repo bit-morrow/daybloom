@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Daybloom</title>
 <style>
-:root{--bg:#FBF7F4;--card:#fff;--text:#2B2533;--muted:#8A8294;--line:#EFE8E3;--accent:#7C6CF2;--soft:#EEEAFE;--good:#2FB37F;--bad:#EE5D72;--warn:#E8970F;--shadow:0 1px 2px rgba(43,37,51,.04),0 8px 24px rgba(43,37,51,.06);--r:22px;color-scheme:light}
-[data-theme=dark]{--bg:#141218;--card:#1E1B24;--text:#F1EDF6;--muted:#9C95A8;--line:#2E2A36;--accent:#A99BFF;--soft:#2A2540;--good:#4CCB98;--bad:#FF7A8C;--warn:#F5B342;--shadow:none;color-scheme:dark}
+:root{--unacc:#E2DAD3;--bg:#FBF7F4;--card:#fff;--text:#2B2533;--muted:#8A8294;--line:#EFE8E3;--accent:#7C6CF2;--soft:#EEEAFE;--good:#2FB37F;--bad:#EE5D72;--warn:#E8970F;--shadow:0 1px 2px rgba(43,37,51,.04),0 8px 24px rgba(43,37,51,.06);--r:22px;color-scheme:light}
+[data-theme=dark]{--unacc:#3A3542;--bg:#141218;--card:#1E1B24;--text:#F1EDF6;--muted:#9C95A8;--line:#2E2A36;--accent:#A99BFF;--soft:#2A2540;--good:#4CCB98;--bad:#FF7A8C;--warn:#F5B342;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
@@ -28,7 +28,7 @@ h1{margin:2px 0 0;font-size:28px;letter-spacing:-.02em;line-height:1.15}
 .icon-btn svg{width:22px;height:22px}
 main{padding:6px 16px 24px;max-width:1120px;margin:0 auto}
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted);padding:6px 16px;border-radius:15px;transition:background .15s,color .15s}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted);padding:6px 10px;border-radius:15px;transition:background .15s,color .15s}
 .nav button svg{width:23px;height:23px}
 .nav button.on{color:var(--accent);background:var(--soft)}
 .nav .brand{display:none}
@@ -145,6 +145,28 @@ main{padding:6px 16px 24px;max-width:1120px;margin:0 auto}
 .cemo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:19px;flex:none}
 .eamt{font-weight:800;white-space:nowrap}
 .dayh{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin:14px 4px 2px;text-transform:uppercase;letter-spacing:.04em}
+/* time */
+.timer{margin-bottom:14px}
+.tchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tchips::-webkit-scrollbar{display:none}.tchips .chip{flex:none}
+@media (min-width:700px){.tchips{flex-wrap:wrap;margin:0;padding:0}}
+.timer.on{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--tc) 12%,var(--card));border-color:color-mix(in srgb,var(--tc) 40%,var(--line))}
+.tclock{font-size:36px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.tbtns{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+.tstop{background:var(--bad);color:#fff;font-weight:800;padding:13px 20px;border-radius:15px}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-right:6px;animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.25}}
+.dur{display:flex;align-items:center;gap:8px}.dur input{width:84px;text-align:center;font-size:20px;font-weight:800}.dur span{font-weight:800;color:var(--muted)}
+.sbars{display:flex;align-items:stretch;gap:3px;height:170px}
+.sbar{flex:1;min-width:0;display:flex;flex-direction:column;text-align:center}
+.sbar .col{flex:1;display:flex;align-items:flex-end;justify-content:center}
+.stack{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;min-height:3px;background:var(--line)}
+.stack i{display:block;min-height:1px}
+.sbar span{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:5px;height:13px;white-space:nowrap}
+.sbar.today span{color:var(--accent)}
+.sbar:disabled{opacity:.35}
+.dbar{display:flex;height:12px;border-radius:6px;background:var(--unacc);overflow:hidden;margin-top:12px}
+.dbar i{display:block;height:100%}
+.lg em small{display:inline;font-size:11px}
 /* sheet */
 .sheet-wrap{position:fixed;inset:0;z-index:50;pointer-events:none}
 .backdrop{position:absolute;inset:0;background:rgba(20,16,28,.42);opacity:0;transition:opacity .22s}
@@ -252,6 +274,7 @@ const money=n=>'₹'+nf.format(Math.round((n||0)*100)/100);
 const buzz=(ms=12)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const COLORS=['#7C6CF2','#FF8FA3','#FFB86B','#5CC8A8','#5BA8F5','#E879C6','#F5C542','#F27C6C','#8E9AAF'];
 const H_EMO=['💧','📚','🏃','🧘','🥗','😴','✍️','🎸','💪','🦷','💊','🌿','🧹','🙏','🚭','🍺','📵','🍬','🍟','🎮','☕','🛏️'];
+const T_EMO=['📚','💼','😴','🏃','🎮','🍽️','🚗','🧹','⏳','💻','🎸','🧘','📖','👨‍👩‍👧','📱','🎨','🛒','🙏','✍️','🧑‍🍳','📺','🗣️'];
 const C_EMO=['🍔','🛒','🚕','🛍️','💡','💊','🎬','📦','🏠','✈️','🎁','📱','☕','🍺','🐾','📚','💇','⛽','🏋️','💳','🧾','👕'];
 const MILES=[3,7,14,21,30,50,75,100,150,200,365,500,730,1000];
 const PRIO=[{n:'Low',c:'#A39CB0'},{n:'Medium',c:'#E8970F'},{n:'High',c:'#EE5D72'}];
@@ -261,6 +284,7 @@ const IC={
   habits:svg('<path d="M12 21v-9"/><path d="M12 12c0-4.5 3-7.5 8-7.5 0 5-3 7.5-8 7.5z"/><path d="M12 14.5c0-3.2-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>'),
   tasks:svg('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 3 3 5-6"/>'),
   money:svg('<rect x="3" y="6" width="18" height="14" rx="4"/><path d="M3 10.5h18"/><path d="M7 6V5.5A2.5 2.5 0 0 1 9.5 3H17"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/>'),
+  time:svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'),
   set:svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
   plus:svg('<path d="M12 5v14M5 12h14"/>'),
   ok:svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
@@ -279,10 +303,22 @@ function defaults(){return{v:1,habits:[],tasks:[],expenses:[],
     {id:'health',name:'Health',emoji:'💊',color:'#FF8FA3',budget:0},
     {id:'fun',name:'Fun',emoji:'🎬',color:'#7C6CF2',budget:0},
     {id:'other',name:'Other',emoji:'📦',color:'#8E9AAF',budget:0}],
+  tcats:[
+    {id:'study',name:'Study',emoji:'📚',color:'#7C6CF2'},
+    {id:'work',name:'Work',emoji:'💼',color:'#5BA8F5'},
+    {id:'sleep',name:'Sleep',emoji:'😴',color:'#8E9AAF'},
+    {id:'exercise',name:'Exercise',emoji:'🏃',color:'#5CC8A8'},
+    {id:'leisure',name:'Leisure',emoji:'🎮',color:'#FF8FA3'},
+    {id:'meals',name:'Meals',emoji:'🍽️',color:'#FFB86B'},
+    {id:'commute',name:'Commute',emoji:'🚗',color:'#F5C542'},
+    {id:'chores',name:'Chores',emoji:'🧹',color:'#E879C6'},
+    {id:'tother',name:'Other',emoji:'⏳',color:'#B9A89A'}],
+  time:[],timer:null,
   settings:{theme:'auto',lockAfter:60,lastBackup:null,created:todayK()}}}
 function migrate(d){const b=defaults();d=Object.assign(b,d||{});d.settings=Object.assign(defaults().settings,d.settings||{});
-  ['habits','tasks','expenses','cats'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=b[k]});
+  ['habits','tasks','expenses','cats','tcats','time'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=b[k]});
   if(!d.cats.find(c=>c.id==='other'))d.cats.push(defaults().cats.at(-1));
+  if(!d.tcats.find(c=>c.id==='tother'))d.tcats.push(defaults().tcats.at(-1));if(d.timer===undefined)d.timer=null;
   d.habits.forEach(h=>{h.log=h.log||{};h.relapses=h.relapses||[];h.mode=h.mode||'tick';h.days=h.days||[0,1,2,3,4,5,6];});
   return d}
 const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
@@ -318,7 +354,7 @@ mq.addEventListener&&mq.addEventListener('change',applyTheme);
 
 /* ================= UI plumbing ================= */
 let view='today';
-const ui={month:todayK().slice(0,7),showDone:false,sel:{},hy:{}};
+const ui={tp:'day',td:todayK(),month:todayK().slice(0,7),showDone:false,sel:{},hy:{}};
 let sheetCtx=null; // {kind,id} to refresh detail sheets
 function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-act="undo">Undo</button>':''}`;
   t.classList.add('show');toast.undo=undo||null;clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove('show'),undo?5000:2600);}
@@ -500,15 +536,55 @@ function expFormHTML(x){const e=!!x;x=x||{amt:'',cat:S.lastCat||S.cats[0].id,dat
   <div class="field"><label>Date</label><input id="eDate" type="date" class="inp" value="${x.date}" max="${todayK()}"></div>
   <button class="btn" data-act="expSave" data-id="${e?x.id:''}">${e?'Save changes':'Add expense'}</button>
   ${e?`<button class="btn danger" data-act="expDel" data-id="${x.id}">Delete expense</button>`:''}`;}
-function catFormHTML(c){const e=!!c;c=c||{name:'',emoji:'🧾',color:COLORS[3],budget:0};
+function catFormHTML(c,kind){kind=kind||'money';const tm=kind==='time',EM=tm?T_EMO:C_EMO,e=!!c;c=c||{name:'',emoji:tm?'⏳':'🧾',color:COLORS[3],budget:0};
   return `<div class="grab"></div><h2>${e?'Edit category':'New category'}</h2>
-  <div class="field"><label>Name</label><input id="cName" class="inp" maxlength="24" value="${esc(c.name)}" placeholder="e.g. Coffee" ${e?'':'autofocus'}></div>
-  <div class="field"><label>Icon</label><div class="chips" data-group="cemo">${(C_EMO.includes(c.emoji)?C_EMO:[c.emoji,...C_EMO]).map(x=>`<button class="chip emo ${x===c.emoji?'on':''}" data-act="pick" data-val="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <div class="field"><label>Name</label><input id="cName" class="inp" maxlength="24" value="${esc(c.name)}" placeholder="${tm?'e.g. Reading':'e.g. Coffee'}" ${e?'':'autofocus'}></div>
+  <div class="field"><label>Icon</label><div class="chips" data-group="cemo">${(EM.includes(c.emoji)?EM:[c.emoji,...EM]).map(x=>`<button class="chip emo ${x===c.emoji?'on':''}" data-act="pick" data-val="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <input id="cEmoCustom" class="inp" style="margin-top:8px" maxlength="4" placeholder="…or type any emoji"></div>
   <div class="field"><label>Colour</label><div class="chips" data-group="ccol">${COLORS.map(x=>`<button class="sw ${x===c.color?'on':''}" style="background:${x}" data-act="pick" data-val="${x}"></button>`).join('')}</div></div>
-  <div class="field"><label>Monthly budget (optional)</label><input id="cBudget" class="inp" inputmode="decimal" placeholder="₹0 = no budget" value="${c.budget||''}"></div>
-  <button class="btn" data-act="catSave" data-id="${e?c.id:''}">${e?'Save':'Add category'}</button>
-  ${e&&c.id!=='other'?`<button class="btn danger" data-act="catDel" data-id="${c.id}">Delete category</button><small style="text-align:center;margin-top:8px">Its expenses move to “Other”.</small>`:''}`;}
+  ${tm?'':`<div class="field"><label>Monthly budget (optional)</label><input id="cBudget" class="inp" inputmode="decimal" placeholder="₹0 = no budget" value="${c.budget||''}"></div>`}
+  <button class="btn" data-act="catSave" data-kind="${kind}" data-id="${e?c.id:''}">${e?'Save':'Add category'}</button>
+  ${e&&c.id!=='other'&&c.id!=='tother'?`<button class="btn danger" data-act="catDel" data-kind="${kind}" data-id="${c.id}">Delete category</button><small style="text-align:center;margin-top:8px">Its ${tm?'time entries':'expenses'} move to “Other”.</small>`:''}`;}
+
+/* ================= time logic ================= */
+const getTC=id=>S.tcats.find(c=>c.id===id)||S.tcats.find(c=>c.id==='tother');
+const tsum=a=>a.reduce((s,x)=>s+(+x.mins||0),0);
+const fmtDur=m=>{m=Math.round(m||0);const h=Math.floor(m/60),mm=m%60;return h?(mm?`${h}h ${mm}m`:`${h}h`):`${mm}m`};
+const fmtClock=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};
+const hhmm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function tRange(p,k){const d=parse(k);let a,b;
+  if(p==='day'){a=b=k}else if(p==='week'){const s=new Date(d);s.setDate(d.getDate()-(d.getDay()+6)%7);a=dkey(s);b=addDays(a,6)}
+  else if(p==='month'){a=k.slice(0,7)+'-01';b=dkey(new Date(d.getFullYear(),d.getMonth()+1,0))}else{a=k.slice(0,4)+'-01-01';b=k.slice(0,4)+'-12-31'}
+  return[a,b]}
+function tLabel(p,a,b){const T=todayK();if(p==='day')return a===T?'Today':a===addDays(T,-1)?'Yesterday':fmtDay(a);
+  if(p==='week')return (a<=T&&T<=b?'This week · ':'')+`${fmtShort(a)} – ${fmtShort(b)}`;if(p==='month')return `${MONL[+a.slice(5,7)-1]} ${a.slice(0,4)}`;return a.slice(0,4);}
+function tShift(n){const p=ui.tp,d=parse(ui.td);if(p==='day')d.setDate(d.getDate()+n);else if(p==='week')d.setDate(d.getDate()+7*n);
+  else if(p==='month'){d.setDate(1);d.setMonth(d.getMonth()+n)}else{d.setDate(1);d.setMonth(0);d.setFullYear(d.getFullYear()+n)}let k=dkey(d);if(k>todayK())k=todayK();ui.td=k;}
+const segsOf=es=>S.tcats.map(c=>({color:c.color,v:tsum(es.filter(e=>e.cat===c.id))})).filter(x=>x.v>0);
+function ring(parts,total,top,bottom){const R=52,C=2*Math.PI*R;let off=0;
+  const segs=parts.map(p=>{const len=total?p.v/total*C:0;const g=parts.length>1?Math.min(2,len/3):0;const s=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${p.color}" stroke-width="20" stroke-dasharray="${Math.max(0,len-g)} ${C}" stroke-dashoffset="${-off}"/>`;off+=len;return s}).join('');
+  return `<svg viewBox="0 0 140 140" class="donut"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--line)" stroke-width="20"/>${segs}</g>
+  <text x="70" y="71" text-anchor="middle" font-size="${top.length>7?15:18}" font-weight="800" fill="var(--text)">${esc(top)}</text><text x="70" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${esc(bottom)}</text></svg>`;}
+function stackBars(cols,max){return `<div class="sbars">${cols.map(c=>`<button class="sbar ${c.today?'today':''}" ${c.fut?'disabled':c.act} title="${fmtDur(c.total)}" aria-label="${esc(c.title||'')} ${fmtDur(c.total)}"><div class="col"><div class="stack" style="height:${c.total?Math.max(2,c.total/max*100):0}%">${c.segs.map(x=>`<i style="flex:${x.v};background:${x.color}"></i>`).join('')}</div></div><span>${c.label}</span></button>`).join('')}</div>`;}
+function timerCard(){const t=S.timer;
+  if(t){const c=t.cat?getTC(t.cat):null;return `<div class="card timer on" style="--tc:${c?c.color:'var(--accent)'}"><div class="grow"><small><span class="pulse"></span>${c?esc(c.emoji+' '+c.name):'Timer running'}${t.name?' · '+esc(t.name):''}</small>
+    <div class="tclock">${fmtClock(Date.now()-new Date(t.start))}</div><small>Started at ${hhmm(new Date(t.start))}</small></div>
+    <div class="tbtns"><button class="tstop" data-act="timerStop">■ Stop</button><button class="link" data-act="timerDiscard">Discard</button></div></div>`;}
+  return `<div class="card timer"><div class="card-h"><b>⏱ Start a timer</b><small>swipe for more</small></div><div class="chips tchips">${S.tcats.map(c=>`<button class="chip" data-act="timerStart" data-cat="${c.id}">${esc(c.emoji)} ${esc(c.name)}</button>`).join('')}<button class="chip" data-act="timerStart" data-cat="">▶ Decide later</button></div></div>`;}
+function tRow(e){const c=getTC(e.cat);let when='';if(e.start){const[h,m]=e.start.split(':').map(Number),en=h*60+m+e.mins;when=`${e.start} – ${pad(Math.floor(en/60)%24)}:${pad(en%60)}`;}
+  return `<button class="exp" data-act="timeForm" data-id="${e.id}"><span class="cemo" style="background:${c.color}22">${esc(c.emoji)}</span><span class="grow"><div style="font-weight:700">${esc(e.name||c.name)}</div><small>${esc(c.name)}${when?' · '+when:''}</small></span><span class="eamt">${fmtDur(e.mins)}</span></button>`;}
+function timeFormHTML(e,pre){const ed=!!e;pre=pre||{};e=e||{name:pre.name||'',cat:pre.cat||S.lastTCat||S.tcats[0].id,date:pre.date||(view==='time'&&ui.tp==='day'?ui.td:todayK()),mins:pre.mins||60,start:pre.start||''};
+  const recent=[...new Set(S.time.slice().reverse().map(x=>x.name).filter(Boolean))].slice(0,40);
+  return `<div class="grab"></div><h2>${pre.timer?'⏱ Timer stopped':ed?'Edit time':'Log time'}</h2>
+  ${pre.timer?`<small>You tracked <b>${fmtDur(pre.mins)}</b>. Name it, pick a category and save.</small>`:''}
+  <div class="field"><label>What did you do?</label><input id="tmName" class="inp" list="tmNames" maxlength="50" placeholder="e.g. DSA practice" value="${esc(e.name)}" ${ed?'':'autofocus'}><datalist id="tmNames">${recent.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+  <div class="field"><label>Category</label><div class="chips" data-group="tmcat">${S.tcats.map(c=>`<button class="chip ${c.id===e.cat?'on':''}" data-act="pick" data-val="${c.id}">${esc(c.emoji)} ${esc(c.name)}</button>`).join('')}</div></div>
+  <div class="field"><label>Duration</label><div class="dur"><input id="tmH" class="inp" inputmode="numeric" value="${Math.floor(e.mins/60)}" aria-label="Hours"><span>h</span><input id="tmM" class="inp" inputmode="numeric" value="${e.mins%60}" aria-label="Minutes"><span>m</span></div>
+    ${pre.timer?'':`<div class="chips" style="margin-top:10px">${[15,30,45,60,90,120,180].map(m=>`<button class="chip" data-act="setDur" data-m="${m}">${fmtDur(m)}</button>`).join('')}</div>`}</div>
+  <div class="two"><div class="field"><label>Date</label><input id="tmDate" type="date" class="inp" value="${e.date}" max="${todayK()}"></div><div class="field"><label>Start time (optional)</label><input id="tmStart" type="time" class="inp" value="${e.start||''}"></div></div>
+  <button class="btn" data-act="timeSave" data-id="${ed?e.id:''}" data-timer="${pre.timer?1:''}">${ed?'Save changes':'Save'}</button>
+  ${ed?`<button class="btn danger" data-act="timeDel" data-id="${e.id}">Delete entry</button>`:''}
+  ${pre.timer?`<button class="btn ghost" data-act="closeSheet">Keep timer running</button>`:''}`;}
 
 /* ================= views ================= */
 function greeting(){const h=new Date().getHours();return h<5?'Up late? 🌙':h<12?'Good morning ☀️':h<17?'Good afternoon 🌤️':'Good evening ✨'}
@@ -527,6 +603,11 @@ today(){const T=todayK(),hs=S.habits.filter(h=>h.type==='build'&&isSched(h,T)),h
    <div class="card"><div class="card-h"><b>✅ Today’s tasks</b><button class="link" data-act="go" data-v="tasks">See all</button></div>
     ${due.length?`<div>${due.map(taskRow).join('')}</div>`:`<div class="empty" style="padding:16px">${doneToday.length?`<div class="big">🎉</div><b>All clear!</b>${doneToday.length} done today`:`<div class="big">☕</div>Nothing due today.`}<br><button class="link" data-act="taskForm">Add a task</button></div>`}
     ${upcoming.length?`<div class="flabel" style="margin-top:12px">Coming up</div>${upcoming.map(taskRow).join('')}`:''}</div>
+   ${(()=>{const tl=S.time.filter(e=>e.date===T),tm=tsum(tl),tc=S.timer?(S.timer.cat?getTC(S.timer.cat):null):null;
+     return `<div class="card"><div class="card-h"><b>⏱ Time today</b><button class="link" data-act="go" data-v="time">Details</button></div>
+     ${S.timer?`<div class="banner" style="margin:0 0 12px"><span class="pulse"></span><div class="grow"><b class="tclock" style="font-size:20px">${fmtClock(Date.now()-new Date(S.timer.start))}</b><br><span class="muted">${tc?esc(tc.emoji+' '+tc.name):'Timer running'}</span></div><button data-act="timerStop">■ Stop</button></div>`:''}
+     <div class="total">${fmtDur(tm)}</div><small>tracked · ${fmtDur(1440-tm)} unaccounted</small><div class="dbar">${segsOf(tl).map(x=>`<i style="width:${x.v/1440*100}%;background:${x.color}"></i>`).join('')}</div>
+     <div class="row-btns"><button class="btn ghost" data-act="timeForm">+ Log time</button>${S.timer?'':`<button class="btn ghost" data-act="go" data-v="time">▶ Timer</button>`}</div></div>`;})()}
    <div class="card"><div class="card-h"><b>💸 ${MONL[+m.slice(5)-1]}</b><button class="link" data-act="go" data-v="money">Details</button></div>
     <div class="total">${money(spentM)}</div><small>spent this month · ${me.length} ${me.length===1?'entry':'entries'}</small>
     ${cats.map(({c,v})=>`<div class="budget"><div class="bt"><span>${esc(c.emoji)} ${esc(c.name)}</span><span>${money(v)}</span></div><div class="bar"><i style="width:${spentM?v/spentM*100:0}%;background:${c.color}"></i></div></div>`).join('')}
@@ -562,7 +643,29 @@ money(){const m=ui.month,list=monthExp(m),total=sum(list),prev=sum(monthExp(shif
      :`<div class="empty"><div class="big">🪙</div><b>No spends ${isCur?'yet this month':'this month'}</b>Tap + to log one.</div>`}</div>
   </div>`;},
 };
-const TITLES={today:null,habits:'Habits',tasks:'Tasks',money:'Money'};
+V.time=function(){const T=todayK(),p=ui.tp,[a,b]=tRange(p,ui.td),list=S.time.filter(e=>e.date>=a&&e.date<=b),tracked=tsum(list);
+  const lastK=b<T?b:T,days=lastK>=a?dayDiff(a,lastK)+1:0,possible=days*1440,unacc=Math.max(0,possible-tracked);
+  const by={};list.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.mins);const parts=Object.entries(by).map(([id,v])=>({c:getTC(id),v})).sort((x,y)=>y.v-x.v);
+  const pct=v=>possible?` <small>${Math.round(v/possible*100)}%</small>`:'';
+  const nav=`<div class="seg" data-group="tp" data-onpick="tpPick" style="margin-bottom:12px">${['day','week','month','year'].map(x=>`<button class="${p===x?'on':''}" data-act="pick" data-val="${x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>
+   <div class="monthbar"><button class="mbtn" data-act="tshift" data-n="-1" aria-label="Previous">‹</button><b>${tLabel(p,a,b)}</b><button class="mbtn" data-act="tshift" data-n="1" ${b>=T?'disabled':''} aria-label="Next">›</button></div>`;
+  const pie=[...parts.map(x=>({color:x.c.color,v:x.v})),...(unacc?[{color:'var(--unacc)',v:unacc}]:[])];
+  const summary=`<div class="card"><div class="card-h"><b>Where the time went</b>${p!=='day'&&days?`<small>≈ ${fmtDur(tracked/days)}/day tracked</small>`:''}</div>
+   <div class="donutrow">${ring(pie,Math.max(possible,tracked),fmtDur(tracked),'tracked')}<div class="legend">${parts.map(({c,v})=>`<div class="lg"><i style="background:${c.color}"></i><span>${esc(c.emoji)} ${esc(c.name)}</span><em>${fmtDur(v)}${pct(v)}</em></div>`).join('')}
+   ${possible?`<div class="lg"><i style="background:var(--unacc)"></i><span>Unaccounted</span><em>${fmtDur(unacc)}${pct(unacc)}</em></div>`:''}</div></div></div>`;
+  let chart='';
+  if(p!=='day'){const cols=[];
+    if(p==='year'){for(let m=0;m<12;m++){const mk=`${a.slice(0,4)}-${pad(m+1)}`,es=list.filter(e=>e.date.startsWith(mk));cols.push({label:MON[m].slice(0,1),title:MONL[m],segs:segsOf(es),total:tsum(es),act:`data-act="tjump" data-p="month" data-k="${mk}-01"`,fut:mk>T.slice(0,7),today:mk===T.slice(0,7)});}}
+    else{let k=a;while(k<=b){const es=list.filter(e=>e.date===k),d=parse(k),dd=d.getDate();cols.push({label:p==='week'?WD[d.getDay()].slice(0,2):(dd===1||dd%5===0?dd:''),title:fmtDay(k),segs:segsOf(es),total:tsum(es),act:`data-act="tjump" data-p="day" data-k="${k}"`,fut:k>T,today:k===T});k=addDays(k,1);}}
+    const max=Math.max(60,...cols.map(c=>c.total));
+    chart=`<div class="card"><div class="card-h"><b>${p==='year'?'Hours per month':'Hours per day'}</b><small>tallest: ${fmtDur(max)} · tap a bar</small></div>${stackBars(cols,max)}</div>`;}
+  const acts=new Map();list.forEach(e=>{const key=JSON.stringify([e.name||getTC(e.cat).name,e.cat]);acts.set(key,(acts.get(key)||0)+e.mins)});
+  const top=[...acts].sort((x,y)=>y[1]-x[1]).slice(0,6);
+  const topCard=p!=='day'&&top.length?`<div class="card"><div class="card-h"><b>Top activities</b></div>${top.map(([k,v])=>{const[n,c]=JSON.parse(k),C=getTC(c);return `<div class="budget"><div class="bt"><span>${esc(C.emoji)} ${esc(n)}</span><span>${fmtDur(v)}</span></div><div class="bar"><i style="width:${v/top[0][1]*100}%;background:${C.color}"></i></div></div>`}).join('')}</div>`:'';
+  const dayList=p==='day'?`<div class="card" style="padding:8px 14px">${list.length?list.slice().sort((x,y)=>(x.start||'99')<(y.start||'99')?-1:1).map(tRow).join('')
+    :`<div class="empty" style="padding:20px"><div class="big">🕰️</div><b>Nothing logged ${a===T?'yet today':'this day'}</b>Start a timer, or log time you already spent.</div>`}<button class="btn ghost" data-act="timeForm">+ Log time</button></div>`:'';
+  return `${timerCard()}${nav}<div class="grid">${summary}${chart}${dayList}${topCard}</div>`;};
+const TITLES={today:null,habits:'Habits',tasks:'Tasks',time:'Time',money:'Money'};
 function render(){if(!S)return;$('#hello').textContent=fmtDay(todayK());$('#title').textContent=TITLES[view]||greeting();
   $('#main').innerHTML=V[view]();scrollHeat($('#main'));document.querySelectorAll('#nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));}
 function tick(){if(!S)return;document.querySelectorAll('.qdays').forEach(e=>{const h=getH(e.dataset.id);if(!h)return;const D=dur(quitStats(h).cur);e.textContent=D.d;
@@ -571,7 +674,7 @@ function tick(){if(!S)return;document.querySelectorAll('.qdays').forEach(e=>{con
 /* ================= actions ================= */
 const A={
 go(d){view=d.v;closeSheetIfOpen();render();scrollTo({top:0});},
-fab(){if(view==='habits')return A.habitForm({});if(view==='tasks')return A.taskForm({});if(view==='money')return A.expForm({});
+fab(){if(view==='time')return A.timeForm({});if(view==='habits')return A.habitForm({});if(view==='tasks')return A.taskForm({});if(view==='money')return A.expForm({});
   openSheet(`<div class="grab"></div><h2>Add something</h2><div class="chooser" style="margin-top:12px">
    <button data-act="expForm"><span class="cemo">💸</span>Log an expense</button><button data-act="taskForm"><span class="cemo">✅</span>New task</button><button data-act="habitForm"><span class="cemo">🌱</span>New habit</button></div>`);},
 closeSheet(){closeSheet()},
@@ -634,12 +737,35 @@ expSave(d){const amt=parseFloat(val('eAmt').replace(/[₹,\s]/g,''));if(!(amt>0)
   if(d.id)Object.assign(S.expenses.find(x=>x.id===d.id),f);else S.expenses.push({id:uid(),...f});
   persist();closeSheet();if(view==='money')ui.month=f.date.slice(0,7);render();toast(d.id?'Saved':`${money(f.amt)} added to ${getC(f.cat).name}`);},
 expDel(d){const i=S.expenses.findIndex(x=>x.id===d.id),x=S.expenses[i];S.expenses.splice(i,1);persist();closeSheet();render();toast('Expense deleted',()=>{S.expenses.splice(i,0,x);persist();render();});},
+/* time */
+tpPick(d){ui.tp=d.val;render();},
+tshift(d){tShift(+d.n);render();},
+tjump(d){ui.tp=d.p;ui.td=d.k>todayK()?todayK():d.k;render();scrollTo({top:0,behavior:'smooth'});},
+timerStart(d){S.timer={start:new Date().toISOString(),cat:d.cat||null,name:''};persist();buzz(15);render();toast('Timer started ⏱ — it keeps running even if you close the app');},
+timerStop(){const t=S.timer;if(!t)return;const st=new Date(t.start),mins=Math.max(1,Math.round((Date.now()-st)/6e4));
+  openSheet(timeFormHTML(null,{timer:true,mins,cat:t.cat,name:t.name,date:dkey(st),start:hhmm(st)}));},
+timerDiscard(){if(!confirm('Discard this timer without logging it?'))return;S.timer=null;persist();render();},
+timeForm(d){openSheet(timeFormHTML(d.id?S.time.find(x=>x.id===d.id):null));},
+setDur(d){inSheet('#tmH').value=Math.floor(d.m/60);inSheet('#tmM').value=d.m%60;},
+timeSave(d){const name=val('tmName'),cat=picked('tmcat')||'tother',mins=(parseInt(val('tmH'))||0)*60+(parseInt(val('tmM'))||0),date=val('tmDate')||todayK(),start=val('tmStart');
+  if(mins<=0)return toast('Set how long it took');if(mins>1440)return toast('One entry can be at most 24h');S.lastTCat=cat;
+  if(d.timer&&S.timer){const st=new Date(S.timer.start),en=new Date(),real=Math.max(1,Math.round((en-st)/6e4));
+    if(dkey(st)!==dkey(en)&&mins===real&&date===dkey(st)){const out=[];let cur=st;
+      while(dkey(cur)<dkey(en)){const mid=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1);out.push({date:dkey(cur),start:hhmm(cur),mins:Math.round((mid-cur)/6e4)});cur=mid;}
+      out.push({date:dkey(en),start:'00:00',mins:Math.round((en-cur)/6e4)});out.filter(o=>o.mins>0).forEach(o=>S.time.push({id:uid(),name,cat,...o}));
+      S.timer=null;persist();closeSheet();render();return toast(`Logged ${fmtDur(real)} across midnight`);}}
+  const other=tsum(S.time.filter(x=>x.date===date&&x.id!==d.id));if(other+mins>1440)return toast(`That would make ${fmtDay(date)} longer than 24h`);
+  const f={name,cat,mins,date,start};if(d.id)Object.assign(S.time.find(x=>x.id===d.id),f);else S.time.push({id:uid(),...f});
+  if(d.timer)S.timer=null;persist();closeSheet();if(view==='time'&&ui.tp==='day')ui.td=date;render();toast(`${fmtDur(mins)} of ${getTC(cat).name} logged`);},
+timeDel(d){const i=S.time.findIndex(x=>x.id===d.id),x=S.time[i];S.time.splice(i,1);persist();closeSheet();render();toast('Entry deleted',()=>{S.time.splice(i,0,x);persist();render();});},
 /* categories */
-catEdit(d){openSheet(catFormHTML(d.id?S.cats.find(c=>c.id===d.id):null));},
-catSave(d){const name=val('cName');if(!name)return toast('Name it first');const f={name,emoji:val('cEmoCustom')||picked('cemo')||'🧾',color:picked('ccol')||COLORS[3],budget:Math.max(0,parseFloat(val('cBudget').replace(/[₹,\s]/g,''))||0)};
-  if(d.id)Object.assign(S.cats.find(c=>c.id===d.id),f);else S.cats.splice(S.cats.length-1,0,{id:uid(),...f});persist();render();A.settings();},
-catDel(d){const c=S.cats.find(x=>x.id===d.id);if(!confirm(`Delete “${c.name}”? Its expenses move to Other.`))return;S.expenses.forEach(x=>{if(x.cat===c.id)x.cat='other'});
-  S.cats=S.cats.filter(x=>x.id!==c.id);persist();render();A.settings();},
+catEdit(d){const L=d.kind==='time'?S.tcats:S.cats;openSheet(catFormHTML(d.id?L.find(c=>c.id===d.id):null,d.kind));},
+catSave(d){const tm=d.kind==='time',L=tm?S.tcats:S.cats,name=val('cName');if(!name)return toast('Name it first');
+  const f={name,emoji:val('cEmoCustom')||picked('cemo')||(tm?'⏳':'🧾'),color:picked('ccol')||COLORS[3]};if(!tm)f.budget=Math.max(0,parseFloat(val('cBudget').replace(/[₹,\s]/g,''))||0);
+  if(d.id)Object.assign(L.find(c=>c.id===d.id),f);else L.splice(L.length-1,0,{id:uid(),...f});persist();render();A.settings();},
+catDel(d){const tm=d.kind==='time',L=tm?S.tcats:S.cats,c=L.find(x=>x.id===d.id);if(!confirm(`Delete “${c.name}”? Its ${tm?'time entries':'expenses'} move to Other.`))return;
+  (tm?S.time:S.expenses).forEach(x=>{if(x.cat===c.id)x.cat=tm?'tother':'other'});
+  if(tm)S.tcats=S.tcats.filter(x=>x.id!==c.id);else S.cats=S.cats.filter(x=>x.id!==c.id);persist();render();A.settings();},
 /* settings */
 settings(){openSheet(settingsHTML());},
 setTheme(d){S.settings.theme=d.val;localStorage.setItem(LS_THEME,d.val);applyTheme();persist();},
@@ -680,6 +806,9 @@ function settingsHTML(){const pinOn=!!cryptoKey,lb=S.settings.lastBackup,canCryp
   <div class="set-sec">Spending categories & budgets</div>
   <div class="card flat" style="padding:8px 16px 16px">${S.cats.map(c=>`<button class="cat-row" data-act="catEdit" data-id="${c.id}"><span class="cemo" style="background:${c.color}22">${esc(c.emoji)}</span><span class="grow">${esc(c.name)}</span><span class="muted">${c.budget?money(c.budget)+'/mo':'No budget'} ›</span></button>`).join('')}
     <button class="btn ghost" data-act="catEdit" style="margin-top:10px">+ Add category</button></div>
+  <div class="set-sec">Time categories</div>
+  <div class="card flat" style="padding:8px 16px 16px">${S.tcats.map(c=>`<button class="cat-row" data-act="catEdit" data-kind="time" data-id="${c.id}"><span class="cemo" style="background:${c.color}22">${esc(c.emoji)}</span><span class="grow">${esc(c.name)}</span><span class="muted">›</span></button>`).join('')}
+    <button class="btn ghost" data-act="catEdit" data-kind="time" style="margin-top:10px">+ Add time category</button></div>
   <div class="set-sec">Backup & restore</div>
   <div class="card flat"><small>Everything stays on this phone — nothing is uploaded. ${lb?`Last backup: <b>${fmtDay(lb)}</b>.`:'<b>No backup yet.</b>'} Backup files aren’t encrypted, so keep them somewhere private (e.g. your own Google Drive).</small>
     <div class="row-btns"><button class="btn" data-act="exportShare">Share / save to Drive</button><button class="btn ghost" data-act="exportDl">Download</button></div>
@@ -714,9 +843,10 @@ $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0
   try{const o=JSON.parse(await file.text());const d=o.data||o;if(!Array.isArray(d.habits)||!Array.isArray(d.expenses))throw 0;
     if(!confirm(`Restore backup from ${o.exported?new Date(o.exported).toLocaleString():'file'}? This replaces everything currently in the app.`))return;
     S=migrate(d);persist();applyTheme();closeSheet();render();toast('Backup restored ✨');}catch(err){toast('That doesn’t look like a Daybloom backup');}});
-function buildChrome(){$('#nav').innerHTML=`<div class="brand">🌸</div>`+['today','habits','tasks','money'].map(v=>`<button data-act="go" data-v="${v}">${IC[v]}<b>${v[0].toUpperCase()+v.slice(1)}</b></button>`).join('');
+function buildChrome(){$('#nav').innerHTML=`<div class="brand">🌸</div>`+['today','habits','tasks','time','money'].map(v=>`<button data-act="go" data-v="${v}">${IC[v]}<b>${v[0].toUpperCase()+v.slice(1)}</b></button>`).join('');
   $('#fab').innerHTML=IC.plus;$('#setBtn').innerHTML=IC.set;}
 function start(){applyTheme();render();checkQuitMiles();setInterval(tick,30000);
+  setInterval(()=>{if(S&&S.timer){const el=document.querySelectorAll('.tclock');if(el.length){const t=fmtClock(Date.now()-new Date(S.timer.start));el.forEach(e=>e.textContent=t);}}},1000);
   let lastDay=todayK();setInterval(()=>{if(todayK()!==lastDay){lastDay=todayK();render();}},60000);}
 function boot(){buildChrome();applyTheme();
   if(localStorage.getItem(LS_ENC)){showLock('unlock',start);}
